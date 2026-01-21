@@ -1,0 +1,21 @@
+<!-- app/views/messages/_message.html.erb -->
+<div class="flex <%= message.role == 'user' ? 'justify-end' : 'justify-start' %> mb-4">
+  <div class="max-w-3xl <%= message.role == 'user' ? 'bg-blue-600' : 'bg-gray-700' %> rounded-lg px-6 py-4 shadow-lg">
+    
+    <!-- Role Label -->
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-sm font-semibold <%= message.role == 'user' ? 'text-blue-200' : 'text-purple-300' %>">
+        <%= message.role == 'user' ? '👤 You' : '🤖 AI Assistant' %>
+      </span>
+      <span class="text-xs text-gray-400">
+        <%= message.created_at.strftime("%I:%M %p") %>
+      </span>
+    </div>
+    
+    <!-- Message Content -->
+    <div class="text-white whitespace-pre-wrap">
+      <%= simple_format(message.content) %>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<!-- app/views/chatbot/index.html.erb -->
+
+<!-- Page Header -->
+<div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 text-white">
+  <div class="container mx-auto px-4 py-12">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3">
+        🤖 Astronomy AI Assistant
+      </h1>
+      <p class="text-xl text-gray-200">
+        Ask me anything about space, planets, stars, and the universe!
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Chat Container -->
+<div class="bg-gray-900 text-white min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Messages Container -->
+      <div class="bg-gray-800 rounded-lg shadow-xl mb-6" style="height: 600px; display: flex; flex-direction: column;">
+        
+        <!-- Messages Area -->
+        <div id="messages" class="flex-1 overflow-y-auto p-6 space-y-4">
+          <% if @messages.empty? %>
+            <div class="text-center py-20">
+              <div class="text-6xl mb-4">🌟</div>
+              <p class="text-xl text-gray-400">
+                Start a conversation by asking an astronomy question below!
+              </p>
+            </div>
+          <% else %>
+            <% @messages.each do |message| %>
+              <%= render partial: 'messages/message', locals: { message: message } %>
+            <% end %>
+          <% end %>
+        </div>
+        
+        <!-- Input Form -->
+        <div class="border-t border-gray-700 p-4" id="new_message_form">
+          <%= form_with url: chatbot_ask_path, method: :post, data: { turbo: true } do |f| %>
+            <div class="flex gap-3">
+              <%= f.text_field :question, 
+                  placeholder: "Ask about black holes, exoplanets, the Big Bang...",
+                  class: "flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                  autocomplete: "off" %>
+              
+              <%= f.submit "Ask", 
+                  class: "bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition cursor-pointer" %>
+            </div>
+          <% end %>
+        </div>
+        
+      </div>
+      
+      <!-- Back to Home -->
+      <div class="text-center">
+        <%= link_to "← Back to Home", root_path, class: "text-blue-400 hover:text-blue-300 font-semibold" %>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+  // Auto-scroll to bottom when new messages arrive
+  document.addEventListener('DOMContentLoaded', function() {
+    const messagesContainer = document.getElementById('messages');
+    
+    if (messagesContainer) {
+      // Scroll to bottom initially
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+      // Watch for new messages
+      const observer = new MutationObserver(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      });
+      
+      observer.observe(messagesContainer, { childList: true, subtree: true });
+    }
+  });
+</script>

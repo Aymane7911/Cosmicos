@@ -1,0 +1,19 @@
+<!-- app/views/shared/_navbar.html.erb -->
+<nav class="bg-gray-900 text-white shadow-lg">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center py-4">
+      <div class="flex items-center">
+        <%= link_to root_path, class: "flex items-center space-x-2 text-2xl font-bold hover:text-blue-400 transition" do %>
+          <span>🌌</span>
+          <span>Cosmicos</span>
+        <% end %>
+      </div>
+      
+      <div class="hidden md:flex space-x-8">
+        <%= link_to "Home", root_path, class: "hover:text-blue-400 transition font-medium" %>
+        <%= link_to "Events", events_path, class: "hover:text-blue-400 transition font-medium" %>
+        
+      </div>
+    </div>
+  </div>
+</nav>

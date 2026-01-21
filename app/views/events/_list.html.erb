@@ -1,0 +1,96 @@
+<!-- app/views/events/_list.html.erb -->
+
+<% events.each_with_index do |event, index| %>
+  <div class="group relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 animate-fadeInUp" style="animation-delay: <%= index * 0.1 %>s; opacity: 0;">
+    
+    <!-- Animated Gradient Border -->
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
+    
+    <div class="relative bg-gray-900 m-1 rounded-2xl overflow-hidden h-full flex flex-col">
+      
+      <!-- Image with Overlay -->
+      <% if event.image_url.present? %>
+        <div class="relative overflow-hidden h-56">
+          <%= image_tag event.image_url, 
+              class: "w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700", 
+              onerror: "this.parentElement.style.display='none'" %>
+          <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
+        </div>
+      <% end %>
+      
+      <!-- Content -->
+      <div class="p-6 flex-1 flex flex-col">
+        
+        <!-- Date Badge -->
+        <div class="inline-block self-start px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full text-sm font-bold mb-4 shadow-lg">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <%= event.event_date.strftime("%B %d, %Y") %>
+          </span>
+        </div>
+        
+        <!-- Title -->
+        <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-purple-300 transition-colors duration-300 leading-tight">
+          <%= event.title %>
+        </h3>
+        
+        <!-- Description -->
+        <p class="text-gray-400 mb-6 leading-relaxed flex-1">
+          <%= truncate(event.description, length: 140) %>
+        </p>
+        
+        <!-- Learn More Link -->
+        <% if event.external_url.present? %>
+          <%= link_to event.external_url, 
+              target: "_blank",
+              class: "group/link inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-bold text-sm transition-all" do %>
+            <span>Learn More</span>
+            <svg class="w-4 h-4 transform group-hover/link:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          <% end %>
+        <% end %>
+        
+      </div>
+      
+      <!-- Shine Effect on Hover -->
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none" style="background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%); background-size: 200% 200%; animation: shine 2s infinite;"></div>
+      
+    </div>
+  </div>
+<% end %>
+
+<% if events.empty? %>
+  <div class="col-span-full relative animate-fadeInUp">
+    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-16 text-center">
+      
+      <!-- Empty State Illustration -->
+      <div class="text-8xl mb-6 animate-float">🌌</div>
+      
+      <h3 class="text-3xl font-bold text-white mb-4">No Events Available</h3>
+      <p class="text-xl text-gray-400 mb-6">
+        No upcoming events at the moment.
+      </p>
+      <p class="text-gray-500 mb-8">
+        Click "Refresh Events" above to fetch the latest data from NASA's API
+      </p>
+      
+      <!-- Decorative Elements -->
+      <div class="flex justify-center gap-4">
+        <div class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+        <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+        <div class="w-2 h-2 bg-pink-500 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+      </div>
+      
+    </div>
+  </div>
+<% end %>
+
+<style>
+  @keyframes shine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+</style>

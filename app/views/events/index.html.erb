@@ -1,0 +1,149 @@
+<!-- app/views/events/index.html.erb -->
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+  
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+</style>
+
+<!-- Hero Header -->
+<div class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900">
+  
+  <!-- Animated Glow Orbs -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+  </div>
+  
+  <div class="container mx-auto px-4 py-20 relative z-10">
+    <div class="max-w-4xl mx-auto text-center text-white">
+      
+     
+      
+      <!-- Heading -->
+      <h1 class="text-5xl md:text-7xl font-black mb-4 animate-fadeInUp">
+        Astronomical Events
+      </h1>
+      
+      <!-- Subtitle -->
+      <p class="text-xl md:text-2xl text-purple-100 mb-8 animate-fadeInUp delay-100">
+        Discover upcoming celestial events and cosmic phenomena
+      </p>
+      
+      <!-- Refresh Button -->
+      <%= button_to refresh_events_path, 
+          method: :post,
+          class: "inline-flex items-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 glass-effect text-white rounded-full font-bold transition-all duration-300 transform hover:scale-105 shadow-xl animate-fadeInUp delay-200" do %>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+        </svg>
+        Refresh Events
+      <% end %>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Events Sections -->
+<div class="relative min-h-screen py-16 bg-gradient-to-b from-gray-950 to-black">
+  
+  <div class="container mx-auto px-4">
+    
+    
+    
+    
+    <!-- Near Earth Objects Section -->
+    <div class="mb-20 animate-fadeInUp delay-200">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-6xl">☄️</div>
+        <div>
+          <h2 class="text-4xl md:text-5xl font-black text-white mb-2">
+            Near Earth Objects
+          </h2>
+          <p class="text-gray-400 text-lg">Asteroids and Comets Approaching Earth</p>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% if @near_earth_objects.any? %>
+          <%= render 'events/category_list', events: @near_earth_objects %>
+        <% else %>
+          <div class="col-span-full glass-effect rounded-2xl p-12 text-center">
+            <p class="text-gray-400 text-lg">No near-Earth objects detected at this time</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- Other Events Section -->
+    <% if @other_events.any? %>
+      <div class="mb-20 animate-fadeInUp delay-300">
+        <div class="flex items-center gap-4 mb-8">
+          <div class="text-6xl">✨</div>
+          <div>
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-2">
+              Other Cosmic Events
+            </h2>
+            <p class="text-gray-400 text-lg">Additional Astronomical Phenomena</p>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <%= render 'events/category_list', events: @other_events %>
+        </div>
+      </div>
+    <% end %>
+    
+    <!-- Back to Home Button -->
+    <div class="text-center">
+      <%= link_to root_path, class: "group inline-flex items-center gap-3 px-8 py-4 glass-effect hover:bg-white/10 text-white rounded-full font-bold transition-all duration-300 transform hover:scale-105 shadow-xl" do %>
+        <svg class="w-5 h-5 transition-transform group-hover:-translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Back to Home
+      <% end %>
+    </div>
+    
+  </div>
+</div>

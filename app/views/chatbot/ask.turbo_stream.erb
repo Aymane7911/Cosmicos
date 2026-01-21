@@ -1,0 +1,23 @@
+<!-- app/views/chatbot/ask.turbo_stream.erb -->
+<%= turbo_stream.append "messages" do %>
+  <%= render partial: 'messages/message', locals: { message: @conversation.messages.order(:created_at).last(2).first } %>
+<% end %>
+
+<%= turbo_stream.append "messages" do %>
+  <%= render partial: 'messages/message', locals: { message: @conversation.messages.order(:created_at).last } %>
+<% end %>
+
+<%= turbo_stream.update "new_message_form" do %>
+  <%= form_with url: chatbot_ask_path, method: :post, data: { turbo: true } do |f| %>
+    <div class="flex gap-3">
+      <%= f.text_field :question, 
+          placeholder: "Ask about black holes, exoplanets, the Big Bang...",
+          class: "flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+          autocomplete: "off",
+          autofocus: true %>
+      
+      <%= f.submit "Ask", 
+          class: "bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition cursor-pointer" %>
+    </div>
+  <% end %>
+<% end %>
